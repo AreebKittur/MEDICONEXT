@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MedicoNext</title>
+    <style>
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background animation */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3AAFA9, #2B7A78, #ffffff, #11999E, #40514E, #FF5733, #800080);
+            background-size: 500% 500%;
+            animation: gradientAnimation 10s infinite alternate ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 50% 100%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Animations for text */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animation for button */
+        @keyframes buttonFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-container {
+            display: flex;
+            width: 85%;
+            max-width: 950px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            margin: 60px 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .left-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #11999E, #40514E);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 20px 0 0 20px;
+        }
+
+        .left-section h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .right-section {
+            flex: 1.5;
+            padding: 50px;
+            border-radius: 0 20px 20px 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .contact-item:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .contact-item:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .contact-item:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-item img {
+            width: 50px;
+            margin-right: 20px;
+        }
+
+        .contact-item p {
+            font-size: 1.4rem;
+            color: #333;
+        }
+
+        .contact-item p span {
+            font-weight: bold;
+            color: #11999E;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: #11999E;
+            font-weight: bold;
+        }
+
+        .tooltip {
+            display: none;
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            white-space: nowrap;
+            transform: translateY(-120%);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .contact-item:hover .tooltip {
+            display: block;
+        }
+
+        /* Taskbar floating animation */
+        @keyframes taskbarFloat {
+            0% {
+                transform: translateY(20px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(20px);
+            }
+        }
+
+        .taskbar {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            color: #fff;
+            background: #11999E;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            animation: taskbarFloat 2s ease-in-out infinite;
+        }
+
+        /* Back to Home Button */
+        .back-to-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #11999E;
+            color: white;
+            font-size: 1.2rem;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: buttonFadeIn 1s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .back-to-home:hover {
+            background-color: #00A79D;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .left-section, .right-section {
+                padding: 30px;
+                border-radius: 20px;
+            }
+            .contact-item {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="mediconext.html" class="back-to-home">Back to Home</a>
+    <div class="contact-container">
+        <div class="left-section">
+            <h1>Contact Us</h1>
+        </div>
+        <div class="right-section">
+            <div class="contact-item">
+                <img src="https://img.icons8.com/ios-filled/50/11999E/home.png" alt="Address">
+                <p><span>Address:</span> shimla nagar,old hubli-24 580024</p>
+                <div class="tooltip">This is our official address</div>
+            </div>
+            <div class="contact-item">
+                <img src="https://img.icons8.com/ios-filled/50/11999E/phone.png" alt="Phone">
+                <p><span>Phone:</span> (+91) 9844327223 </p>
+                <div class="tooltip">Call us anytime!</div>
+            </div>
+            <div class="contact-item">
+                <img src="https://img.icons8.com/ios-filled/50/11999E/email.png" alt="Email">
+                <p><span>Email:</span> <a href="mailto:support@mediconext.com">support@mediconext.com</a></p>
+                <div class="tooltip">Send us an email!</div>
+            </div>
+        </div>
+    </div>
+    <div class="taskbar bottom-taskbar">&copy; 2025 MedicoNext. All rights reserved.</div>
+</body>
+</html>

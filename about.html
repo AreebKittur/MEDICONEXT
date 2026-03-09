@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MediCoNext</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section class="about-section">
+        <h1>Meet the Innovators of MediCoNext</h1>
+        <p>We are a team of passionate individuals dedicated to transforming healthcare technology.</p>
+        
+        <div class="team-container">
+            <div class="team-member">
+                <img src="areeb.jpg" alt="Areeb">
+                <h2>Areeb</h2>
+                <p>Co-Founder & Lead Developer</p>
+                <p>The Code Architect & Taskmaster 
+                    The mastermind behind the project, making sure everything runs smoothly—both in code and in the team. Juggles backend logic, deadlines, and debugging sessions like a pro. If something breaks, he either fixes it or convinces everyone it’s a feature. Also known for keeping the team on track (or at least trying to).</p>
+            </div>
+            <div class="team-member">
+                <img src="faizan.jpg" alt="Faizan">
+                <h2>Faizan</h2>
+                <p>The Creative Genius & UI/UX Magician 
+                </p>
+                <p>Turns abstract ideas into stunning designs with pixel-perfect precision. Whether it's picking the perfect color scheme or fixing last-minute design disasters, Meeza ensures the UI is always top-tier. Also known for unfiltered feedback on both designs and questionable fashion choices.
+                </p>
+            </div>
+            <div class="team-member">
+                <img src="tanaz.jpg" alt="Tanaz">
+                <h2>Tanaz</h2>
+                <p>The Backend Boss & Logic Wizard 
+
+                </p>
+                <p>Lives in the backend world, making sure databases, APIs, and server logic work seamlessly. If the system crashes, she’s already fixing it before anyone notices. Speaks in queries, dreams in code, and ensures everything runs smoothly behind the scenes.
+                </p>
+            </div>
+            <div class="team-member">
+                <img src="meeza.jpg" alt="Meeza">
+                <h2>Meeza</h2>
+                <p>The Debugging Ninja & QA Enforcer 
+                </p>
+                <p>
+                    Has a sixth sense for finding bugs before they become problems. Runs countless tests, questions every piece of code, and ensures everything works flawlessly. If something goes wrong, he’s either fixing it or making sure it never happens again. Runs on caffeine, patience, and the hope that everything just works.
+                    </p>
+            </div>
+        </div>
+        <a href="mediconext.html" class="back-button">Back to Home</a>
+    </section>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #e0f7fa, #80deea);
+            color: #004d40;
+            text-align: center;
+        }
+        .about-section {
+            padding: 30px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-style: italic;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        .team-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .team-member {
+            background: rgba(255, 255, 255, 0.9);
+            color: #004d40;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+            width: 250px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s;
+            font-size: 0.9em;
+            font-weight: bold;
+            font-style: italic;
+            border: 3px solid #00796b;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .team-member:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            border: 3px solid #00796b;
+            transition: transform 0.3s;
+        }
+        .team-member img:hover {
+            transform: rotate(10deg);
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #004d40;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .back-button:hover {
+            background: #00796b;
+        }
+    </style>
+</body>
+</html>
